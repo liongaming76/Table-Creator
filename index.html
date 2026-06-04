@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Titanfall District Rp </title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Profile Table Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            box-sizing: border-box;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #34495e;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+        }
+
+        .paragraph-section textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            resize: vertical;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+            font-family: monospace;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-parse {
+            background-color: #9b59b6;
+            color: white;
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .btn-parse:hover {
+            background-color: #8e44ad;
+        }
+
+        .btn-add {
+            background-color: #2ecc71;
+            color: white;
+            grid-column: 1 / -1;
+            font-size: 15px;
+        }
+
+        .btn-add:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-screenshot {
+            background-color: #e67e22;
+            color: white;
+            font-size: 16px;
+            padding: 12px 30px;
+            display: block;
+            margin: 10px auto 25px auto;
+            box-shadow: 0 4px 10px rgba(230, 126, 34, 0.3);
+        }
+
+        .btn-screenshot:hover {
+            background-color: #d35400;
+        }
+
+        /* Clean screenshot container area */
+        .table-capture-area {
+            background: white;
+            padding: 25px;
+            border-radius: 6px;
+            width: 100%;
+            box-sizing: border-box;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 700px;
+        }
+
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .empty-text {
+            text-align: center;
+            color: #95a5a6;
+            font-style: italic;
+            padding: 30px;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: #bdc3c7;
+            position: relative;
+            font-weight: bold;
+        }
+        .divider:before, .divider:after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 44%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        .divider:before { left: 0; }
+        .divider:after { right: 0; }
+    </style>
+</head>
+<body>
+
+    <h1>Community Profile Table Generator</h1>
+    <p class="subtitle">Paste multi-line info forms directly or input manually, then download a screenshot.</p>
+
+    <div class="container">
+        <div class="paragraph-section">
+            <h3>Option 1: Paste Form Paragraph</h3>
+            <textarea id="paragraphInput" placeholder="Paste text block here. Example:&#10;In game name: ShadowBlade&#10;Discord tag: blade#1234&#10;Telegram tag: @blade_tg&#10;Forums username: BladeRunner&#10;Country: Canada&#10;Time Zone: EST"></textarea>
+            <button class="btn-parse" onclick="parseParagraph()">Parse & Add Fields</button>
+        </div>
+
+        <div class="divider">OR</div>
+
+        <div>
+            <h3>Option 2: Add Manually</h3>
+            <div class="form-group">
+                <input type="text" id="ignInput" placeholder="In game name">
+                <input type="text" id="discordInput" placeholder="Discord tag">
+                <input type="text" id="telegramInput" placeholder="Telegram tag">
+                <input type="text" id="forumsInput" placeholder="Forums username">
+                <input type="text" id="countryInput" placeholder="Country">
+                <input type="text" id="tzInput" placeholder="Time Zone">
+                <button class="btn-add" onclick="addManualRow()">Add Row</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn-screenshot" onclick="takeScreenshot()">📸 Download Table Screenshot</button>
+
+    <div class="container" id="captureTarget">
+        <div class="table-capture-area">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>In Game Name</th>
+                        <th>Discord Tag</th>
+                        <th>Telegram Tag</th>
+                        <th>Forums Username</th>
+                        <th>Country</th>
+                        <th>Time Zone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="emptyRow">
+                        <td colspan="6" class="empty-text">The table is currently empty. Input your parameters above.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Core function to push structured rows into the table
+        function insertTableRow(ign, discord, telegram, forums, country, tz) {
+            const emptyRow = document.getElementById('emptyRow');
+            if (emptyRow) {
+                emptyRow.remove();
+            }
+
+            const tableBody = document.getElementById('dataTable').getElementsByTagName('tbody')[0];
+            const newRow = tableBody.insertRow();
+
+            const cells = [
+                newRow.insertCell(0),
+                newRow.insertCell(1),
+                newRow.insertCell(2),
+                newRow.insertCell(3),
+                newRow.insertCell(4),
+                newRow.insertCell(5)
+            ];
+
+            cells[0].textContent = ign || "N/A";
+            cells[1].textContent = discord || "N/A";
+            cells[2].textContent = telegram || "N/A";
+            cells[3].textContent = forums || "N/A";
+            cells[4].textContent = country || "N/A";
+            cells[5].textContent = tz || "N/A";
+        }
+
+        // Action for Manual Entry
+        function addManualRow() {
+            const ign = document.getElementById('ignInput').value.trim();
+            const discord = document.getElementById('discordInput').value.trim();
+            const telegram = document.getElementById('telegramInput').value.trim();
+            const forums = document.getElementById('forumsInput').value.trim();
+            const country = document.getElementById('countryInput').value.trim();
+            const tz = document.getElementById('tzInput').value.trim();
+
+            if (!ign && !discord && !telegram && !forums && !country && !tz) {
+                alert('Please fill out at least one field before adding.');
+                return;
+            }
+
+            insertTableRow(ign, discord, telegram, forums, country, tz);
+
+            // Clear inputs
+            document.getElementById('ignInput').value = '';
+            document.getElementById('discordInput').value = '';
+            document.getElementById('telegramInput').value = '';
+            document.getElementById('forumsInput').value = '';
+            document.getElementById('countryInput').value = '';
+            document.getElementById('tzInput').value = '';
+        }
+
+        // Action for Paragraph Parsing
+        function parseParagraph() {
+            const text = document.getElementById('paragraphInput').value;
+            if (!text.trim()) {
+                alert('Please paste some text first!');
+                return;
+            }
+
+            // Object mapping keys to temporary extracted strings
+            let extractedData = {
+                ign: "",
+                discord: "",
+                telegram: "",
+                forums: "",
+                country: "",
+                tz: ""
+            };
+
+            // Break down text into individual lines
+            const lines = text.split('\n');
+
+            lines.forEach(line => {
+                const lowerLine = line.toLowerCase();
+                
+                if (lowerLine.includes('in game name:')) {
+                    extractedData.ign = line.split(/in game name:/i)[1].trim();
+                } else if (lowerLine.includes('discord tag:')) {
+                    extractedData.discord = line.split(/discord tag:/i)[1].trim();
+                } else if (lowerLine.includes('telegram tag:')) {
+                    extractedData.telegram = line.split(/telegram tag:/i)[1].trim();
+                } else if (lowerLine.includes('forums username:')) {
+                    extractedData.forums = line.split(/forums username:/i)[1].trim();
+                } else if (lowerLine.includes('country:')) {
+                    extractedData.country = line.split(/country:/i)[1].trim();
+                } else if (lowerLine.includes('time zone:')) {
+                    extractedData.tz = line.split(/time zone:/i)[1].trim();
+                }
+            });
+
+            // Verify if any items were successfully extracted
+            if (Object.values(extractedData).every(x => x === "")) {
+                alert("Could not automatically map values. Make sure your text block contains standard titles (e.g. 'Country: United States').");
+                return;
+            }
+
+            // Insert matching segments into the table element
+            insertTableRow(
+                extractedData.ign,
+                extractedData.discord,
+                extractedData.telegram,
+                extractedData.forums,
+                extractedData.country,
+                extractedData.tz
+            );
+
+            // Clean input field text block
+            document.getElementById('paragraphInput').value = '';
+        }
+
+        // Canvas Export Configuration
+        function takeScreenshot() {
+            const target = document.getElementById('captureTarget');
+            const emptyRow = document.getElementById('emptyRow');
+            
+            if (emptyRow) {
+                alert('The table must have rows before taking a screenshot.');
+                return;
+            }
+
+            html2canvas(target, {
+                backgroundColor: "#f4f7f6", 
+                scale: 2, // Double resolution for clean export scaling
+                logging: false
+            }).then(canvas => {
+                const image = canvas.toDataURL("image/png");
+                const link = document.createElement('a');
+                link.download = 'community-table-export.png';
+                link.href = image;
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
